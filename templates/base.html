@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}SpendSafe{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <strong>SpendSafe</strong>
+    {% if user.is_authenticated %}
+      | Logged in as {{ user.username }}
+    {% endif %}
+  </header>
+
+  {% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
