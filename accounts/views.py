@@ -2,7 +2,9 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+from .decorators import role_required
 
 from .forms import RegistrationForm
 from .models import User
@@ -57,3 +59,27 @@ def login_view(request):
 @login_required
 def home(request):
     return render(request, "home.html")
+
+@login_required
+@role_required("ADMIN")
+def user_list(request):
+    users = User.objects.order_by("username")
+    return render(request, "accounts/user_list.html", {"users": users, "roles": User.Role.choices})
+
+
+@login_required
+@role_required("ADMIN")
+@require_POST
+def change_role(request, pk):
+    target = get_object_or_404(User, pk=pk)
+    new_role = request.POST.get("role")
+
+    if target == request.user:
+        messages.error(request, "You cannot change your own role.")
+    elif new_role not in User.Role.values:
+        messages.error(request, "Invalid role.")
+    else:
+        target.role = new_role
+        target.save(update_fields=["role"])
+        messages.success(request, f"{target.username} is now {target.get_role_display()}.")
+    return redirect("user_list")
