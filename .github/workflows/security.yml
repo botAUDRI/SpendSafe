@@ -1,0 +1,36 @@
+name: Tests and security scans
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Create a temporary secret key
+        run: echo "DJANGO_SECRET_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(50))')" >> "$GITHUB_ENV"
+
+      - name: Security tests
+        run: python manage.py test
+
+      - name: Django deployment checklist
+        env:
+          DJANGO_USE_HTTPS: "True"
+        run: python manage.py check --deploy --fail-level WARNING
+
+      - name: Bandit (SAST)
+        run: bandit -r accounts expenses config -x "*/tests.py,*/migrations/*"
+
+      - name: pip-audit (vulnerable dependencies)
+        run: pip-audit -r requirements.txt
+        
