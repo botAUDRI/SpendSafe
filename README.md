@@ -58,6 +58,16 @@ pip-audit -r requirements.txt
 
 The same checks run automatically on every push with GitHub Actions.
 
+
+## How to use
+
+1. Register an account. New accounts are always Employees.
+2. Go to My expenses and click + New expense to submit a claim.
+3. Log in as a Manager and open Review claims to approve or reject it.
+4. Log in as an Administrator and open Manage users to change roles.
+5. Administrators can read the audit log at /secure-admin/.
+
+
 ## Acknowledgements
 
 Claude (Anthropic) was used as a tutor to explain Django security patterns and review my code. All code was typed, tested and committed by me.
