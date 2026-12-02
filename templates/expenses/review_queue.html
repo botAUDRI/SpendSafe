@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Review claims{% endblock %}
+
+{% block content %}
+<h1>Claims waiting for review</h1>
+
+{% if expenses %}
+<table>
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Decision</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.owner.username }}</td>
+            <td>{{ expense.expense_date }}</td>
+            <td>{{ expense.title }}</td>
+            <td>{{ expense.get_category_display }}</td>
+            <td>€{{ expense.amount }}</td>
+            <td>
+                <form method="post" action="{% url 'review_expense' expense.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" name="decision" value="approve">Approve</button>
+                    <button type="submit" name="decision" value="reject">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No claims are waiting for review.</p>
+{% endif %}
+
+<p><a href="{% url 'home' %}">Back to home</a></p>
+{% endblock %}

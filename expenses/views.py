@@ -1,6 +1,10 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from accounts.decorators import role_required
 
 from .forms import ExpenseForm
 from .models import Expense
@@ -56,3 +60,38 @@ def expense_delete(request, pk):
         messages.success(request, "Expense deleted.")
         return redirect("expense_list")
     return render(request, "expenses/expense_confirm_delete.html", {"expense": expense})
+
+@login_required
+@role_required("MANAGER", "ADMIN")
+def review_queue(request):
+    expenses = (
+        Expense.objects.filter(status=Expense.Status.PENDING)
+        .exclude(owner=request.user)
+        .select_related("owner")
+    )
+    return render(request, "expenses/review_queue.html", {"expenses": expenses})
+
+@login_required
+@role_required("MANAGER", "ADMIN")
+@require_POST
+def review_expense(request, pk):
+    expense = get_object_or_404(Expense, pk=pk, status=Expense.Status.PENDING)
+
+    if expense.owner == request.user:
+        messages.error(request, "You cannot review your own expense.")
+        return redirect("review_queue")
+
+    decision = request.POST.get("decision")
+    if decision == "approve":
+        expense.status = Expense.Status.APPROVED
+    elif decision == "reject":
+        expense.status = Expense.Status.REJECTED
+    else:
+        messages.error(request, "Invalid decision.")
+        return redirect("review_queue")
+
+    expense.reviewed_by = request.user
+    expense.reviewed_at = timezone.now()
+    expense.save(update_fields=["status", "reviewed_by", "reviewed_at"])
+    messages.success(request, f"Expense {expense.get_status_display().lower()}.")
+    return redirect("review_queue")
