@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ expense.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ expense.title }}</h1>
+
+<p>Category: {{ expense.get_category_display }}</p>
+<p>Amount: €{{ expense.amount }}</p>
+<p>Date: {{ expense.expense_date }}</p>
+<p>Status: {{ expense.get_status_display }}</p>
+<p>Description: {{ expense.description|default:"None" }}</p>
+<p>Submitted: {{ expense.created_at }}</p>
+
+{% if expense.status == "PENDING" %}
+<p>
+    <a href="{% url 'expense_update' expense.pk %}">Edit</a>
+    |
+    <a href="{% url 'expense_delete' expense.pk %}">Delete</a>
+</p>
+{% endif %}
+
+<p><a href="{% url 'expense_list' %}">Back to my expenses</a></p>
+{% endblock %}

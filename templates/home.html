@@ -5,7 +5,8 @@
 {% block content %}
   <h1>Welcome, {{ user.username }}</h1>
   <p>Your role: {{ user.get_role_display }}</p>
-
+  <p><a href="{% url 'expense_list' %}">My expenses</a></p>
+  
   <form method="post" action="{% url 'logout' %}">
     {% csrf_token %}
     <button type="submit">Log out</button>

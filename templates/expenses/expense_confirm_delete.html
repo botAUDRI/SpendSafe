@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Delete expense{% endblock %}
+
+{% block content %}
+<h1>Delete expense</h1>
+
+<p>Are you sure you want to delete "{{ expense.title }}" (€{{ expense.amount }})?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+</form>
+
+<p><a href="{% url 'expense_detail' expense.pk %}">Cancel</a></p>
+{% endblock %}

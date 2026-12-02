@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}My expenses{% endblock %}
+
+{% block content %}
+<h1>My expenses</h1>
+
+<p><a href="{% url 'expense_create' %}">+ New expense</a></p>
+
+{% if expenses %}
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.expense_date }}</td>
+            <td><a href="{% url 'expense_detail' expense.pk %}">{{ expense.title }}</a></td>
+            <td>{{ expense.get_category_display }}</td>
+            <td>€{{ expense.amount }}</td>
+            <td>{{ expense.get_status_display }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>You have no expenses yet.</p>
+{% endif %}
+
+<p><a href="{% url 'home' %}">Back to home</a></p>
+{% endblock %}
