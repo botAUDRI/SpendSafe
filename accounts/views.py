@@ -4,10 +4,11 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-from .decorators import role_required
 
+from .audit import log_event
+from .decorators import role_required
 from .forms import RegistrationForm
-from .models import User
+from .models import AuditLog, User
 
 LOGIN_ERROR = "Invalid username or password, or the account is temporarily locked."
 
@@ -42,19 +43,23 @@ def login_view(request):
         user = authenticate(request, username=username, password=password)
 
         if account is not None and account.is_locked:
+            log_event(request, AuditLog.Action.LOGIN_FAILED, account, "Login attempt while locked")
             error = LOGIN_ERROR
         elif user is not None:
             user.reset_failed_logins()
             login(request, user)
+            log_event(request, AuditLog.Action.LOGIN_SUCCESS, user)
             return redirect("home")
         else:
+            log_event(request, AuditLog.Action.LOGIN_FAILED, account, f"Username tried: {username}")
             if account is not None:
-                account.register_failed_login()   
+                account.register_failed_login()
+                if account.is_locked:
+                    log_event(request, AuditLog.Action.ACCOUNT_LOCKED, account)
             error = LOGIN_ERROR
 
     form = AuthenticationForm(request)
     return render(request, "accounts/login.html", {"form": form, "error": error})
-
 
 @login_required
 def home(request):
@@ -81,5 +86,6 @@ def change_role(request, pk):
     else:
         target.role = new_role
         target.save(update_fields=["role"])
+        log_event(request, AuditLog.Action.ROLE_CHANGED, request.user, f"{target.username} set to {new_role}")
         messages.success(request, f"{target.username} is now {target.get_role_display()}.")
     return redirect("user_list")

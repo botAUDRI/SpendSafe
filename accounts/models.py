@@ -44,3 +44,29 @@ class User(AbstractUser):
         self.failed_login_attempts = 0
         self.locked_until = None
         self.save(update_fields=["failed_login_attempts", "locked_until"])
+
+
+class AuditLog(models.Model):
+    class Action(models.TextChoices):
+        LOGIN_SUCCESS = "LOGIN_SUCCESS", "Login success"
+        LOGIN_FAILED = "LOGIN_FAILED", "Login failed"
+        ACCOUNT_LOCKED = "ACCOUNT_LOCKED", "Account locked"
+        EXPENSE_REVIEWED = "EXPENSE_REVIEWED", "Expense reviewed"
+        ROLE_CHANGED = "ROLE_CHANGED", "Role changed"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
+    action = models.CharField(max_length=30, choices=Action.choices)
+    detail = models.CharField(max_length=255, blank=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.created_at:%Y-%m-%d %H:%M} {self.action} {self.user}"

@@ -5,6 +5,8 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from accounts.decorators import role_required
+from accounts.audit import log_event
+from accounts.models import AuditLog
 
 from .forms import ExpenseForm
 from .models import Expense
@@ -93,5 +95,6 @@ def review_expense(request, pk):
     expense.reviewed_by = request.user
     expense.reviewed_at = timezone.now()
     expense.save(update_fields=["status", "reviewed_by", "reviewed_at"])
+    log_event(request, AuditLog.Action.EXPENSE_REVIEWED, request.user, f"Expense {expense.pk} {expense.status}")
     messages.success(request, f"Expense {expense.get_status_display().lower()}.")
     return redirect("review_queue")
