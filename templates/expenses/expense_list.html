@@ -25,8 +25,7 @@
             <td><a href="{% url 'expense_detail' expense.pk %}">{{ expense.title }}</a></td>
             <td>{{ expense.get_category_display }}</td>
             <td>€{{ expense.amount }}</td>
-            <td>{{ expense.get_status_display }}</td>
-        </tr>
+            <td><span class="status status-{{ expense.status }}">{{ expense.get_status_display }}</span></td>        </tr>
         {% endfor %}
     </tbody>
 </table>
