@@ -1,3 +1,22 @@
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-link {
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.header-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
 :root {
     --primary: #0f766e;
     --primary-dark: #115e59;

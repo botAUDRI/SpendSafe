@@ -11,9 +11,14 @@
   <header>
     <strong>SpendSafe</strong>
     {% if user.is_authenticated %}
-      <span>Logged in as {{ user.username }} ({{ user.get_role_display }})</span>
+      <div class="header-right">
+        {% if user.is_staff %}
+        <a class="header-link" href="{% url 'admin:accounts_auditlog_changelist' %}">Audit log</a>
+        {% endif %}
+        <span>Logged in as {{ user.username }} ({{ user.get_role_display }})</span>
+      </div>
     {% endif %}
-  </header>
+    </header>
 
   {% if messages %}
     <ul class="messages">

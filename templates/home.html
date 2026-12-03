@@ -64,7 +64,7 @@
     {% if user.is_admin_role %}
     <a class="button" href="{% url 'user_list' %}">Manage users</a>
     {% endif %}
-
+    
     <form class="logout" method="post" action="{% url 'logout' %}">
       {% csrf_token %}
       <button type="submit">Log out</button>
