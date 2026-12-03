@@ -1,20 +1,73 @@
 {% extends "base.html" %}
-
 {% block title %}Home | SpendSafe{% endblock %}
-
 {% block content %}
-  <h1>Welcome, {{ user.username }}</h1>
+<h1>Welcome, {{ user.username }}</h1>
   <p>Your role: {{ user.get_role_display }}</p>
-  <p><a href="{% url 'expense_list' %}">My expenses</a></p>
-  {% if user.is_manager or user.is_admin_role %}
-  <p><a href="{% url 'review_queue' %}">Review claims</a></p>
-  {% endif %}
-  {% if user.is_admin_role %}
-  <p><a href="{% url 'user_list' %}">Manage users</a></p>
+
+  <div class="cards">
+    <div class="card">
+      <span class="card-number">{{ pending_count }}</span>
+      <span class="card-label">Pending</span>
+    </div>
+    <div class="card">
+      <span class="card-number">{{ approved_count }}</span>
+      <span class="card-label">Approved</span>
+    </div>
+    <div class="card">
+      <span class="card-number">{{ rejected_count }}</span>
+      <span class="card-label">Rejected</span>
+    </div>
+    <div class="card">
+      <span class="card-number">€{{ approved_total|floatformat:2 }}</span>
+      <span class="card-label">Total approved</span>
+    </div>
+    {% if to_review is not None %}
+    <div class="card card-highlight">
+      <span class="card-number">{{ to_review }}</span>
+      <span class="card-label">Waiting for your review</span>
+    </div>
+    {% endif %}
+  </div>
+
+<h2>Recent expenses</h2>
+  {% if recent %}
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for expense in recent %}
+      <tr>
+        <td>{{ expense.expense_date }}</td>
+        <td><a href="{% url 'expense_detail' expense.pk %}">{{ expense.title }}</a></td>
+        <td>€{{ expense.amount }}</td>
+        <td><span class="status status-{{ expense.status }}">{{ expense.get_status_display }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>You have not submitted any expenses yet.</p>
   {% endif %}
 
-  <form method="post" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit">Log out</button>
-  </form>
+  <div class="actions">
+    <a class="button" href="{% url 'expense_create' %}">+ New expense</a>
+    <a class="button" href="{% url 'expense_list' %}">My expenses</a>
+    {% if user.is_manager or user.is_admin_role %}
+    <a class="button" href="{% url 'review_queue' %}">Review claims</a>
+    {% endif %}
+    {% if user.is_admin_role %}
+    <a class="button" href="{% url 'user_list' %}">Manage users</a>
+    {% endif %}
+
+    <form class="logout" method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit">Log out</button>
+    </form>
+  </div>
 {% endblock %}

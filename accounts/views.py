@@ -2,16 +2,16 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
+from django.db.models import Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-
 from .audit import log_event
 from .decorators import role_required
 from .forms import RegistrationForm
 from .models import AuditLog, User
+from expenses.models import Expense
 
 LOGIN_ERROR = "Invalid username or password, or the account is temporarily locked."
-
 
 def register(request):
     if request.user.is_authenticated:
@@ -63,7 +63,22 @@ def login_view(request):
 
 @login_required
 def home(request):
-    return render(request, "home.html")
+    mine = Expense.objects.filter(owner=request.user)
+    approved = mine.filter(status=Expense.Status.APPROVED)
+    context = {
+        "pending_count": mine.filter(status=Expense.Status.PENDING).count(),
+        "approved_count": approved.count(),
+        "rejected_count": mine.filter(status=Expense.Status.REJECTED).count(),
+        "approved_total": approved.aggregate(total=Sum("amount"))["total"] or 0,
+        "recent": mine[:5],
+    }
+    if request.user.is_manager or request.user.is_admin_role:
+        context["to_review"] = (
+            Expense.objects.filter(status=Expense.Status.PENDING)
+            .exclude(owner=request.user)
+            .count()
+        )
+    return render(request, "home.html", context)
 
 @login_required
 @role_required("ADMIN")

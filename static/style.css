@@ -150,3 +150,82 @@ label {
     background: #fee2e2;
     color: var(--danger);
 }
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.button:hover {
+    background: var(--primary-dark);
+}
+
+.logout {
+    margin-left: auto;
+}
+
+.logout button {
+    background: white;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.logout button:hover {
+    background: #fef2f2;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 24px 0 32px;
+}
+
+.card {
+    background: var(--light);
+    border: 1px solid #ccfbf1;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card-highlight {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.card-highlight .card-number,
+.card-highlight .card-label {
+    color: white;
+}
+
+h2 {
+    color: var(--primary-dark);
+    margin-top: 8px;
+}
