@@ -1,11 +1,15 @@
 from django.contrib import admin
-from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import redirect
 from django.urls import include, path
-
 from accounts.views import home
-
-admin.site.login = login_required(admin.site.login)
-
+def admin_login(request, extra_context=None):
+    if request.user.is_authenticated:
+        if request.user.is_staff:
+            return redirect("admin:index")
+        raise PermissionDenied
+    return redirect("login")
+admin.site.login = admin_login
 urlpatterns = [
     path('', home, name='home'),
     path('secure-admin/', admin.site.urls),
