@@ -1,6 +1,5 @@
 from .models import AuditLog
 
-
 def log_event(request, action, user=None, detail=""):
     clean_detail = detail.replace("\r", " ").replace("\n", " ")[:255]
     AuditLog.objects.create(

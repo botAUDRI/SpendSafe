@@ -1,10 +1,7 @@
 from datetime import timedelta
-
 from django import forms
 from django.utils import timezone
-
 from .models import Expense
-
 
 class ExpenseForm(forms.ModelForm):
     class Meta:

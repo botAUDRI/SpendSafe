@@ -1,11 +1,8 @@
 import datetime
-
 from django.test import TestCase
 from django.urls import reverse
-
 from accounts.models import User
 from expenses.models import Expense
-
 
 class ExpenseSecurityTests(TestCase):
     def setUp(self):

@@ -28,7 +28,6 @@ def register(request):
 
     return render(request, "accounts/register.html", {"form": form})
 
-
 def login_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -85,7 +84,6 @@ def home(request):
 def user_list(request):
     users = User.objects.order_by("username")
     return render(request, "accounts/user_list.html", {"users": users, "roles": User.Role.choices})
-
 
 @login_required
 @role_required("ADMIN")

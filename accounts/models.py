@@ -1,10 +1,8 @@
 from datetime import timedelta
-
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.utils import timezone
-
 
 class User(AbstractUser):
     class Role(models.TextChoices):
@@ -44,7 +42,6 @@ class User(AbstractUser):
         self.failed_login_attempts = 0
         self.locked_until = None
         self.save(update_fields=["failed_login_attempts", "locked_until"])
-
 
 class AuditLog(models.Model):
     class Action(models.TextChoices):

@@ -1,7 +1,5 @@
 from functools import wraps
-
 from django.core.exceptions import PermissionDenied
-
 
 def role_required(*roles):
     def decorator(view_func):

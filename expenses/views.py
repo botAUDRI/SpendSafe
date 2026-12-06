@@ -3,20 +3,16 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-
 from accounts.decorators import role_required
 from accounts.audit import log_event
 from accounts.models import AuditLog
-
 from .forms import ExpenseForm
 from .models import Expense
-
 
 @login_required
 def expense_list(request):
     expenses = Expense.objects.filter(owner=request.user)
     return render(request, "expenses/expense_list.html", {"expenses": expenses})
-
 
 @login_required
 def expense_create(request):
@@ -30,12 +26,10 @@ def expense_create(request):
         return redirect("expense_list")
     return render(request, "expenses/expense_form.html", {"form": form, "title": "New expense"})
 
-
 @login_required
 def expense_detail(request, pk):
     expense = get_object_or_404(Expense, pk=pk, owner=request.user)
     return render(request, "expenses/expense_detail.html", {"expense": expense})
-
 
 @login_required
 def expense_update(request, pk):
@@ -49,7 +43,6 @@ def expense_update(request, pk):
         messages.success(request, "Expense updated.")
         return redirect("expense_detail", pk=expense.pk)
     return render(request, "expenses/expense_form.html", {"form": form, "title": "Edit expense"})
-
 
 @login_required
 def expense_delete(request, pk):

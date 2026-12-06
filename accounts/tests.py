@@ -1,8 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
-
 from accounts.models import AuditLog, User
-
 
 class AccountSecurityTests(TestCase):
     def setUp(self):
