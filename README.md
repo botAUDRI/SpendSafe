@@ -66,8 +66,3 @@ The same checks run automatically on every push with GitHub Actions.
 3. Log in as a Manager and open Review claims to approve or reject it.
 4. Log in as an Administrator and open Manage users to change roles.
 5. Administrators can read the audit log at /secure-admin/.
-
-
-## Acknowledgements
-
-Claude (Anthropic) was used as a tutor to explain Django security patterns and review my code. All code was typed, tested and committed by me.
