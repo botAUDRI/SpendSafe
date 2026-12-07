@@ -1,6 +1,6 @@
 # SpendSafe – Secure Expense Tracker
 
-SpendSafe is a Django web application where employees submit business expense claims and managers approve or reject them. It was built for the Secure Web Development module, following a secure software development life cycle.
+SpendSafe is a Django web application where employees submit business expense claims and managers approve or reject them. It was built for the Secure Web Development module and it follows a secure software development life cycle.
 
 ## Roles
 
@@ -27,7 +27,7 @@ SpendSafe is a Django web application where employees submit business expense cl
 
 ## Running locally (Windows PowerShell)
 
-```powershell
+powershell
 git clone https://github.com/botAUDRI/SpendSafe.git
 cd SpendSafe
 python -m venv .venv
@@ -35,15 +35,13 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env
 python -c "import secrets; print(secrets.token_urlsafe(50))"
-```
 
 Paste the printed value into `DJANGO_SECRET_KEY` in `.env` and set `DJANGO_DEBUG=True` for local development. Then:
 
-```powershell
+powershell
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
-```
 
 Open http://127.0.0.1:8000
 
@@ -66,3 +64,14 @@ The same checks run automatically on every push with GitHub Actions.
 3. Log in as a Manager and open Review claims to approve or reject it.
 4. Log in as an Administrator and open Manage users to change roles.
 5. Administrators can read the audit log at /secure-admin/.
+
+## My contributions
+
+This is an individual project. I was responsible for all of it:
+
+Planning and design: requirements, use cases, threat model (DFD + STRIDE) and misuse cases
+Development: Django project setup, custom User model with three roles, expense CRUD, manager approval workflow, admin role management, dashboard and UI
+Security controls: Argon2 hashing, account lockout, owner-based access control (IDOR), role checks, self-approval block, CSRF and cookie hardening, Content-Security-Policy, HTTPS/HSTS switch, read-only audit log with log-injection protection, protected admin login
+Testing: 22 automated security tests, manual attack testing, Bandit (SAST) and pip-audit scans
+DevSecOps: GitHub Actions pipeline running tests and security scans on every push
+Documentation: this README and the project report
