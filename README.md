@@ -69,9 +69,9 @@ The same checks run automatically on every push with GitHub Actions.
 
 This is an individual project. I was responsible for all of it:
 
-Planning and design: requirements, use cases, threat model (DFD + STRIDE) and misuse cases
-Development: Django project setup, custom User model with three roles, expense CRUD, manager approval workflow, admin role management, dashboard and UI
-Security controls: Argon2 hashing, account lockout, owner-based access control (IDOR), role checks, self-approval block, CSRF and cookie hardening, Content-Security-Policy, HTTPS/HSTS switch, read-only audit log with log-injection protection, protected admin login
-Testing: 22 automated security tests, manual attack testing, Bandit (SAST) and pip-audit scans
-DevSecOps: GitHub Actions pipeline running tests and security scans on every push
-Documentation: this README and the project report
+- **Planning and design:** requirements, use cases, threat model (DFD + STRIDE) and misuse cases.
+- **Development:** Django project setup, custom User model with three roles, expense CRUD, manager approval workflow, admin role management, dashboard and UI.
+- **Security controls:** Argon2 hashing, account lockout, owner-based access control (IDOR), role checks, self-approval block, CSRF and cookie hardening, Content-Security-Policy, HTTPS/HSTS switch, read-only audit log with log-injection protection, protected admin login.
+- **Testing:** 22 automated security tests, manual attack testing, Bandit (SAST) and pip-audit scans.
+- **DevSecOps:** GitHub Actions pipeline running tests and security scans on every push.
+- **Documentation:** this README and the project report.
